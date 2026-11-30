@@ -38,7 +38,7 @@ DEFAULT_THIRD_PARTY = [
     'Usercentrics*', 'Mixpanel*', 'Amplitude*', 'RevenueCat*', 'Purchases*', 'Kingfisher*', 'Alamofire*',
 ]
 
-CODE_SECTIONS = {'__text', '__stubs', '__auth_stubs'}
+CODE_SECTIONS = {'__text', '__stubs', '__auth_stubs', 'il2cpp'}
 
 LAYER_WEIGHTS = {
     'code': 0.30,

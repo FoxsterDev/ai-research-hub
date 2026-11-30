@@ -44,7 +44,7 @@ hashes.
 
 | Layer | Features | Comparison |
 |---|---|---|
-| Code | ARM64 `__text` and stubs; address and offset immediates (`B/BL`, `B.cond`, `CBZ/TBZ`, `ADR(P)`, `LDR literal`, `ADD/LDR/STR imm`) are masked, so the same source linked into another binary still matches | content-defined chunks (~2 KB), byte containment |
+| Code | ARM64 `__text`, stubs and the `il2cpp` section (Unity 6 IL2CPP output); address and offset immediates (`B/BL`, `B.cond`, `CBZ/TBZ`, `ADR(P)`, `LDR literal`, `ADD/LDR/STR imm`) are masked, so the same source linked into another binary still matches | content-defined chunks (~2 KB), byte containment |
 | Assets | everything under `Data/` and resource files; UnityFS `data.unity3d` (LZ4/LZ4HC or uncompressed) is unpacked first | content-defined chunks (~8 KB), byte containment |
 | Names | ObjC class and selector names; IL2CPP identifiers (types, namespaces, methods, fields, parameters, properties, events) and assembly names | set containment |
 | Strings | Mach-O C strings, IL2CPP string literals | set containment |
