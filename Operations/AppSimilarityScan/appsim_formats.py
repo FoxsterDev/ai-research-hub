@@ -150,11 +150,18 @@ def unityfs_entries(data):
 
 
 def il2cpp_metadata(data):
-    """Return (version, identifiers, literals) from global-metadata.dat (v24+ header layout)."""
+    """Return (version, identifiers, literals) from global-metadata.dat: (offset, size) header
+    pairs up to v31, (offset, size, count) triples with 4-byte literal starts from v38 (Unity 6.3)."""
     sanity, version = struct.unpack_from('<Ii', data, 0)
     if sanity != 0xFAB11BAF:
         raise ValueError('not an IL2CPP global-metadata file')
-    lit_off, lit_size, lit_data_off, _, str_off, str_size = struct.unpack_from('<6I', data, 8)
+    if version >= 38:
+        lit_off, _, lit_count, lit_data_off, lit_data_size, _, str_off, str_size, _ = struct.unpack_from('<9I', data, 8)
+        starts = struct.unpack_from(f'<{lit_count}I', data, lit_off)
+        spans = [(s, (starts[i + 1] if i + 1 < lit_count else lit_data_size) - s) for i, s in enumerate(starts)]
+    else:
+        lit_off, lit_size, lit_data_off, _, str_off, str_size = struct.unpack_from('<6I', data, 8)
+        spans = [struct.unpack_from('<Ii', data, lit_off + i * 8)[::-1] for i in range(lit_size // 8)]
     identifiers = set()
     for part in data[str_off:str_off + str_size].split(b'\0'):
         if part:
@@ -163,8 +170,7 @@ def il2cpp_metadata(data):
             except UnicodeDecodeError:
                 pass
     literals = set()
-    for i in range(lit_size // 8):
-        length, index = struct.unpack_from('<Ii', data, lit_off + i * 8)
+    for index, length in spans:
         chunk = data[lit_data_off + index:lit_data_off + index + length]
         try:
             literals.add(chunk.decode('utf-8'))
@@ -185,7 +191,7 @@ def il2cpp_ownership(data):
     declare it: type names, namespaces, methods, parameters, fields, properties,
     events and generic parameters. Returns {identifier: set(image names)}."""
     sanity, version = struct.unpack_from('<Ii', data, 0)
-    if sanity != 0xFAB11BAF or version < 29:
+    if sanity != 0xFAB11BAF or not 29 <= version < 38:
         raise ValueError(f'unsupported metadata version {version}')
     sec = {name: struct.unpack_from('<II', data, 8 + i * 8) for i, name in enumerate(_META_SECTIONS)}
     str_off = sec['string'][0]
