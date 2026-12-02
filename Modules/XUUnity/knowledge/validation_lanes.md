@@ -110,6 +110,7 @@ Limits:
   - generated artifact presence
   - generated manifest, plist, Gradle, or Xcode output
   - compact build result artifacts
+- A background batch build gives no signal until it exits, and a hung one blocks every later Unity job. Run it beside an idle watchdog scoped to your own `-projectPath`: when its `-logFile` has not grown for a fixed window, sample the process stacks, save the log tail, then kill it, and read the sample before retrying.
 - When a project provides a supported Unity MCP path, prefer an MCP-backed batch compile lane over shell compile or direct Unity CLI.
 - Resolve the Unity editor version for MCP-backed validation from `ProjectSettings/ProjectVersion.txt`.
 - For define-sensitive validation, derive the compile matrix from the project's build-config asset instead of hand-authoring define sets.
