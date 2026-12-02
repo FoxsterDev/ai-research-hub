@@ -15,6 +15,7 @@
 - Env-value conversion is asymmetric per launcher flavor: Git Bash rewrites POSIX-looking env *values* (e.g. `/tmp/x`) into Windows paths when exec'ing native executables; cmd/PowerShell pass them verbatim. Fixtures or config shared across `.sh`/`.cmd`/`.ps1` flavors must use native paths (`tempfile.gettempdir()`), or the flavors diverge for fixture reasons only.
 - If a Git Bash/MSYS installer persists a path for later native Windows Python/cmd/PowerShell consumption, write a host-native path (`cygpath -w`) or make the reader explicitly convert MSYS paths. Persisted marker files are plain text; they do not receive MSYS process-launch conversion.
 - Porting bash `cd ... && pwd` to Python: use `os.path.abspath` (logical, keeps `/tmp` on macOS), not `Path.resolve()`; keep `realpath` only where the original explicitly used it. Otherwise symlinked temp dirs (`/var` vs `/private/var`) create false output diffs.
+- zsh (the default macOS shell, and what agent Bash tools often run) does not word-split unquoted `$var`: `for f in $files` over a newline list runs once with the whole string, and counters look plausible but are wrong. Iterate with `while IFS= read -r f`, `${=var}`, or move the loop into Python; `setopt SH_WORD_SPLIT` restores bash behavior.
 - A platform-support claim requires a CI leg per claimed platform. Assumptions accumulate invisibly on platforms CI never executes.
 
 ## Helper Subprocess And Process-Control Discipline (production, not just tests)

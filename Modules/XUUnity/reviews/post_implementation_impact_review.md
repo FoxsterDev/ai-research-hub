@@ -26,6 +26,10 @@ self-tests. If no runtime behavior changed, use the docs/static lane instead.
   backup, recovery, rollback, or unsupported-downgrade behavior.
 - Package boundary: compile/test the owning source and resolve/compile at least
   one representative consumer when package graph or public integration changed.
+  When many projects consume the changed package or folder, list each entry
+  point a consumer executes (load-time hooks, build scopes, runtime), show it is
+  a no-op for consumers that did not opt in, and report writes the reviewer's
+  own validation runs made into shared sources as side effects.
 - UI terminal state: controls, progress, navigation, focus, and interaction
   locks must recover after success, failure, cancellation, back, and retry.
 - Performance: inspect Main Thread work, frame-time spikes, allocations, loops,

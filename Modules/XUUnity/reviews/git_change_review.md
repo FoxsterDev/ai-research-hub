@@ -88,12 +88,14 @@ When this happens:
 - feature and core-flow breakage probability
 - whether any issue is a deterministic bug versus a probabilistic regression risk
 - what manual QA must verify before release confidence is credible
+- shared-source blast radius: when the diff touches a package or folder other projects consume, apply the Package boundary consumer list in `reviews/post_implementation_impact_review.md`; one project's diff does not bound the verdict
 - whether the reviewer can already propose strong manual or automated test cases
 
 ### Severity Calibration
 - Before assigning `Critical` or `High` severity to a flagged code path, trace the full call chain from each call site to the flagged function. Account for any guards, early returns, gates, or preconditions that already exist on the way in. A vulnerability that is theoretically reachable but currently gated at every call site is at most `Medium` until the gate is removed, with a defense-in-depth recommendation rather than an exploit narrative.
 - If a defense-in-depth fix is still warranted (e.g. the gate can be silently dropped in a future refactor), say so explicitly: the recommendation stands on top of the existing guard, not in its absence.
 - When the call chain is too large to trace fully in one pass, downgrade the finding severity AND note the trace gap. Do not assign the higher severity on a partial trace.
+- Serialized-data migration claims (renamed fields, `FormerlySerializedAs`, prefab-instance overrides, importer upgrades) cannot be settled by reading code or YAML. Until a probe in the target editor version reads the deserialized value, rate them at most `Medium` and name the probe in the finding: a batch method that loads the asset and logs the field. A defect the probe proves keeps its full severity.
 
 ### Production Readiness
 - can this go to production as-is
