@@ -37,6 +37,12 @@
 ## Version And Store Gates
 - New work uses the Unity IAP 5 `StoreController` API. Do not build on the legacy `IStoreListener` / `UnityPurchasing.Initialize`
   path or on Unity IAP 4.x.
+- Upgrading a Codeless project from IAP 4 to 5 compiles green yet leaves the store dead: legacy `IAPButton` is an `[Obsolete]`
+  stub whose handlers throw `NotImplementedException`. Swap each one's `m_Script` guid `36a5f511b0d8142cba0aeb92d0b264c9` to
+  `CodelessIAPButton` `7b79b5624d944058bd39aad2b90fb275` (same guids in 4.15 and 5.4) and set its serialized `button`, which
+  is not looked up with `GetComponent`. `FormerlySerializedAs` keeps inspector wiring and the legacy events still fire. Script
+  listeners move to `onOrderPending(PendingOrder)` (filter `order.CartOrdered.Items()` by product id) and
+  `onPurchaseFailed(FailedOrder)`.
 - Check the Google Play Billing Library version the IAP package bundles against Google's deprecation table, fetched from the
   current deprecation FAQ, not from memory. A Billing version past its deadline blocks new apps and updates.
 - Another SDK that bundles Billing code, such as an attribution purchase connector, must be built for the same Billing major as
@@ -60,7 +66,7 @@
 
 ## Review Focus
 - purchase code outside the host's shared client
-- confirmation before the content is persisted
+- confirmation before the content is persisted, including Codeless `automaticallyConfirmTransaction` (on by default)
 - missing per-transaction idempotency or a ledger kept outside the content's save
 - an open purchase that a failure, deferral or disconnect does not end
 - revenue reported for redeliveries
