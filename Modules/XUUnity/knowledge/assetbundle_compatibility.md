@@ -60,7 +60,7 @@ Before publishing a shared production bundle, record:
 9. Scripting defines or platform conditions that change serialized fields.
 10. Required packages, shaders, fonts, materials, and dependent bundles.
 11. Dependency load order and unload/lifetime ownership.
-12. SpriteAtlas `Include in Build` / automatic binding setting used when the bundle lane was built.
+12. SpriteAtlas `Include in Build` / automatic binding setting used when the bundle lane was built, and the Sprite Packer mode of the player build that is meant to drop the atlas.
 13. Runtime SpriteAtlas late-binding registration or equivalent atlas request path, when automatic binding is disabled.
 14. Atlas registration cleanup on bundle unload and destructive unload-all paths.
 15. Old-client behavior if new data is ignored.
