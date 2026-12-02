@@ -8,6 +8,8 @@
 ## Load Signals
 - a gate evaluated against a "no result" object whose fields are defaults rather than measurements
 - a fallback branch that is unreachable in practice while the code reads as if it is reachable
+- a static or offline check (build gate, CI script) that skips input it cannot attribute or reports green on an empty
+  scope
 - two adjacent checks where one answers "is anything available" and the other answers "is what is available acceptable"
 
 ## Rules
@@ -18,6 +20,10 @@
   problem where the truth is an empty inventory.
 - Gate the candidate that will actually be used, not the one that was preferred. When resolution picks a preference and
   the pipeline may substitute an alternative, the policy check belongs after substitution.
+- A static or offline gate has three outcomes, not two: violation, clean, and could-not-attribute. Give each its own
+  exit code (violation wins when both occur; print both lists), and treat a run whose scope contains none of the policy
+  subjects as bad input, not clean. When the verdict depends on build configuration (defines, platform), take it from
+  the build being gated: a smoke-test or debug build can ship consumers the release configuration excludes.
 - An absence object that satisfies the same type as a measurement is the enabling defect. If "nothing available" and
   "available, value unusable" share a representation, keep them as separate fields so a gate cannot confuse them.
 - Reachability of the fallback is a test case, not a reading. Cover: nothing available, alternative available and
