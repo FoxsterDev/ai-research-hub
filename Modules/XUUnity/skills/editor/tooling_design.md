@@ -9,6 +9,8 @@
 - Build tools that reduce human error in content, build, and release flows.
 - Prefer explicit workflows over magic automation.
 - Make destructive actions obvious and reversible.
+- Make every mutating editor automation idempotent (add only what is missing): it can run again without you knowing, after an editor relaunch, a resubmitted request, or a resumed scenario.
+- A build-scoped mutation (renamed folders, a global flag flipped for one build) must also repair itself at the start of the next build. An exception in another build postprocessor can skip your cleanup, so restoring only in `Dispose` or a post-build callback leaves the project in the build state.
 - Keep editor tools fast enough for daily use on large projects.
 
 ## Destructive Actions

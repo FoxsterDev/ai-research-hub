@@ -26,6 +26,11 @@ Lower-ranked evidence may explain intent. It does not override contradictory hig
 - Before claiming that a member, type, or return value is unused, search for that exact symbol across production code and the relevant indirect-use surfaces. A sibling-member search is not evidence about the symbol that was not searched. Exact text search is necessary evidence, not sufficient proof when reflection, serialization, inspector wiring, generated code, or native entrypoints may consume it.
 - Before attributing a defect to the reviewed change, inspect the comparison-base version of the same behavior. Label the issue `introduced`, `inherited`, or `reduced by the change`, and cite both base and target evidence when that classification affects the verdict.
 
+## Aggregate-Metric Rule
+- An aggregate score (similarity, coverage, containment, pass rate) does not establish a specific yes/no fact about an artifact. Check the concrete token, symbol, or setting directly.
+- Before a new detector's verdict changes a config flag or overturns an earlier owner decision, run it on an artifact whose state is already known (positive control). Without that run, label the verdict `inferred hypothesis`, not ground truth.
+- Example of the failure: a high literal-containment score was read as "string encryption was off" and a release flag was flipped; the encryptor removes literals rather than adding ciphertext, so containment stayed high either way, and a known-encrypted build showed the same missing literals.
+
 ## Current-Behavior Rule
 Current source and representative runtime/build evidence win over stale memory for what the product does now. Memory remains relevant for intended boundaries, but a reviewer must report the drift instead of choosing whichever source makes the change look stronger.
 

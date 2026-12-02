@@ -20,7 +20,7 @@ Use this file when a task touches AssetBundles, Addressables-backed remote conte
 - Unknown enum values, missing optional fields, missing prefab slots, and missing optional references must be ignored or degraded safely.
 - `FormerlySerializedAs` is an editor migration aid; do not rely on it as the only proof that remote bundles remain safe for old clients.
 - Load bundle dependencies before dependent bundles or assets, and keep dependencies alive while dependent objects are alive.
-- For SpriteAtlas-backed remote content, compatibility requires both atlas data and an atlas binding path: Unity's automatic loading/binding when the bundle lane was built with SpriteAtlas `Include in Build` enabled, or explicit late binding when it was disabled. Do not disable `Include in Build` for a shared bundle lane until every target client can register and resolve the remote atlas, or the content is version-gated.
+- For SpriteAtlas-backed remote content, compatibility requires both atlas data and an atlas binding path: Unity's automatic loading/binding when the bundle lane was built with SpriteAtlas `Include in Build` enabled, or explicit late binding when it was disabled. Turning `Include in Build` off strips the atlas from the player only when sprite atlas packing is enabled for that build; with the project's Sprite Packer mode disabled the sprites ship as their source textures and nothing is removed, so check the build report for the source textures, not only for the atlas. Do not disable `Include in Build` for a shared bundle lane until every target client can register and resolve the remote atlas, or the content is version-gated.
 
 ## Hard Breakers
 

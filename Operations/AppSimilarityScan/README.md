@@ -91,6 +91,20 @@ a cluster only if both directions pass the threshold.
   own code through names (ObjC, IL2CPP), not through bytes.
 - Not covered: store metadata (title, description, keywords, screenshots), runtime
   behavior, server-driven content.
+- Containment cannot tell whether string encryption ran. An encryptor that removes
+  literals from `global-metadata.dat` and decrypts at runtime shrinks the query's
+  literal set without adding ciphertext, so the remaining literals still match and the
+  strings layer stays high. Check a few probe literals from your own code directly, and
+  compare against a build known to have encryption on (positive control). An encryptor
+  that stores ciphertext as metadata literals moves containment the other way, so draw
+  no conclusion from the percentage alone in either direction.
+- Containment is asymmetric: deleting content the peer does not have raises the
+  percentage. Compare the matched mass of a layer as well as its percentage; if the
+  matched mass is unchanged, the removed content was unique and was not a similarity lever.
+- To measure one lever, build twice from the same tree with only that lever toggled and
+  score both against the same peers and background; a delta against an older release
+  mixes every change since. Estimate candidate removals first by ablating their chunks
+  from the index, then confirm with a real build.
 
 ## Tests
 
