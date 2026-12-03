@@ -24,6 +24,7 @@ Lower-ranked evidence may explain intent. It does not override contradictory hig
 
 ## Finding Attribution Rule
 - Before claiming that a member, type, or return value is unused, search for that exact symbol across production code and the relevant indirect-use surfaces. A sibling-member search is not evidence about the symbol that was not searched. Exact text search is necessary evidence, not sufficient proof when reflection, serialization, inspector wiring, generated code, or native entrypoints may consume it.
+- Before claiming that a component does not log, emit, or send something, confirm the searched view covers that output's level, retention window, and destination. A level-filtered or time-truncated export is evidence of absence only for what it includes; query the authoritative sink first when one exists.
 - Before attributing a defect to the reviewed change, inspect the comparison-base version of the same behavior. Label the issue `introduced`, `inherited`, or `reduced by the change`, and cite both base and target evidence when that classification affects the verdict.
 
 ## Aggregate-Metric Rule
