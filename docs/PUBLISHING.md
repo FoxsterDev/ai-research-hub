@@ -54,24 +54,33 @@ In:
 - `Settings -> Pages`
 
 Use:
-- `Source`: `Deploy from a branch`
-- `Branch`: current default branch
-- `Folder`: `/docs`
+- `Source`: `GitHub Actions`
+- Workflow: `.github/workflows/pages.yml`
+- Published artifact: the existing `docs/` folder from `main`
 
 Result:
 - the landing page will publish from `docs/index.html`
+
+The workflow checks out the repository without submodules and uploads the
+already-rendered static files. Publishing does not need the MCP submodule.
+The legacy branch publisher checks out submodules recursively, so an unavailable
+MCP gitlink can block the site before artifact upload. Changing the publisher
+does not repair that gitlink for recursive repository clones.
+
+Pushes changing `docs/**` or the Pages workflow deploy automatically. Use
+`workflow_dispatch` to republish the current source without changing files.
+The workflow follows GitHub's [custom Pages workflow contract](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 ### GitHub Pages Launch Checklist
 
 Use this exact sequence:
 
-1. Push the latest `docs/` changes to the default branch.
+1. Push the Pages workflow and latest `docs/` changes to `main`.
 2. Open `Settings -> Pages`.
 3. Set:
-   - `Source`: `Deploy from a branch`
-   - `Branch`: default branch
-   - `Folder`: `/docs`
-4. Wait for the first successful Pages deploy.
+   - `Source`: `GitHub Actions`
+4. Run `Deploy documentation to Pages` manually if the initial push happened
+   before the source setting changed, and wait for a successful deploy.
 5. Open the published site:
    - `https://foxsterdev.github.io/ai-research-hub/`
 6. Confirm that these files load publicly:

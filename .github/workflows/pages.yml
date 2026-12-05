@@ -1,0 +1,54 @@
+name: Deploy documentation to Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout site source
+        uses: actions/checkout@v4
+        with:
+          # docs/ is already rendered; site publishing must not fetch MCP.
+          submodules: false
+          persist-credentials: false
+
+      - name: Check static entry points
+        run: |
+          test -s docs/index.html
+          test -s docs/robots.txt
+          test -s docs/sitemap.xml
+          test -f docs/.nojekyll
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload documentation
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
