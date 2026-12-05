@@ -69,6 +69,8 @@ does not repair that gitlink for recursive repository clones.
 
 Pushes changing `docs/**` or the Pages workflow deploy automatically. Use
 `workflow_dispatch` to republish the current source without changing files.
+Artifact names include the run and attempt IDs, so rerunning a failed job cannot
+select multiple artifacts left by earlier attempts.
 The workflow follows GitHub's [custom Pages workflow contract](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 ### GitHub Pages Launch Checklist
