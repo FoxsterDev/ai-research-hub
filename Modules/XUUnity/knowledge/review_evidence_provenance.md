@@ -20,6 +20,7 @@ Lower-ranked evidence may explain intent. It does not override contradictory hig
 - Do not award project-fit or architecture credit because implementation and branch-authored memory agree with each other.
 - Treat generated review artifacts in the same branch as historical reasoning, not proof that the design is approved or correct.
 - Tests added by the change prove only the behavior they exercise; they do not independently justify production abstractions created mainly to make those tests possible.
+- A gate that compares copies with a shared reference proves that they are the same, not that the reference is right. When the change adds or edits the reference, check it against the consumer's own requirement (build pipeline, platform, store) and against fixes to the same files on other active branches. If the consumer cannot be inspected, record a validation gap, not a verified non-issue. A reference that is the consumer's own unmodified output needs no such check.
 - If the user or an architecture owner explicitly approves the new contract, record that approval as the authority instead of laundering it through branch memory.
 
 ## Finding Attribution Rule
