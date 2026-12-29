@@ -7,7 +7,7 @@
 
 ## Rules
 - Keep bridge payloads explicit, versionable, and minimal.
-- Validate nullability, optional values, and failure cases across the boundary.
+- Validate nullability, optional values, and failure cases across the boundary; a lookup reports *absent* and *failed* as distinct outcomes (status code), never one null.
 - Prefer one clear ownership model per bridge API.
 - Recoverable bridge startup failure should become explicit bridge state, not uncaught native or managed exception control flow.
 - Do not allow raw `AndroidJavaObject` calls to escape review without `AndroidJavaException` handling. Centralize that handling in interop helpers when possible.
